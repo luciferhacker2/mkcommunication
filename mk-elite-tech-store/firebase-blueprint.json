@@ -1,0 +1,118 @@
+{
+  "entities": {
+    "config": {
+      "title": "Config",
+      "description": "Global configuration data for the application",
+      "type": "object",
+      "properties": {
+        "visits": {
+          "type": "number"
+        },
+        "heroBg": {
+          "type": "object",
+          "properties": {
+            "type": { "type": "string" },
+            "url": { "type": "string" }
+          }
+        },
+        "founder": {
+          "type": "object",
+          "properties": {
+            "image": { "type": "string" },
+            "name": { "type": "string" },
+            "title": { "type": "string" },
+            "quote": { "type": "string" }
+          }
+        }
+      }
+    },
+    "user": {
+      "title": "User",
+      "description": "User profiles",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "timestamp": { "type": "number" }
+      }
+    },
+    "order": {
+      "title": "Order",
+      "description": "Customer order",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "status": { "type": "string" },
+        "total": { "type": "number" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerAddress": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "items": { "type": "array" },
+        "returnReason": { "type": "string" }
+      }
+    },
+    "category": {
+      "title": "Category",
+      "description": "Product category",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "image": { "type": "string" }
+      }
+    },
+    "accessory": {
+      "title": "Accessory",
+      "description": "Product item",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "image": { "type": "string" },
+        "categoryId": { "type": "number" },
+        "id": { "type": "number" }
+      }
+    },
+    "testimonial": {
+      "title": "Testimonial",
+      "description": "User review",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "role": { "type": "string" },
+        "content": { "type": "string" },
+        "rating": { "type": "number" },
+        "image": { "type": "string" },
+        "id": { "type": "number" }
+      }
+    }
+  },
+  "firestore": {
+    "/config/{configId}": {
+      "schema": "config",
+      "description": "Global config store"
+    },
+    "/users/{userId}": {
+      "schema": "user",
+      "description": "User profiles"
+    },
+    "/orders/{orderId}": {
+      "schema": "order",
+      "description": "Orders made by users"
+    },
+    "/categories/{categoryId}": {
+      "schema": "category",
+      "description": "Categories of items"
+    },
+    "/accessories/{accessoryId}": {
+      "schema": "accessory",
+      "description": "Items in the shop"
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": "testimonial",
+      "description": "User reviews"
+    }
+  }
+}

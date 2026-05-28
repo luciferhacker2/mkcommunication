@@ -1,0 +1,6 @@
+{
+  "name": "MK Communication",
+  "description": "Premium mobile accessories and electronics single-page e-commerce store with modern luxury aesthetics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
